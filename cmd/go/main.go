@@ -5,9 +5,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"os"
 	"strings"
-	"time"
 
 	"github.com/spf13/pflag"
 	"github.com/spf13/viper"
@@ -71,22 +69,13 @@ func main() {
 	}
 	defer backend.Close()
 
-	assets, err := getAssets(ctx, &devMode)
+	assets, err := devMode.GetAssets(
+		ctx,
+		viper.GetString("addr"),
+	).OrElse(ui.Assets).Build()
 	if err != nil {
 		log.Panic(err)
 	}
-
-	go func() {
-		ctx, done := context.WithTimeout(ctx, 30*time.Second)
-		defer done()
-		if err := devMode.ShowBannerWhenReady(
-			ctx,
-			os.Stdout,
-			viper.GetString("addr"),
-		); err != nil {
-			log.Panic(err)
-		}
-	}()
 
 	log.Panic(web.ListenAndServe(backend, assets))
 }

@@ -63,6 +63,8 @@ github.com/kellegous/buildname v0.2.0 h1:vQO62l+qusi3YZOsRbaLrGY7cfV9DQCFOqf1Xqn
 github.com/kellegous/buildname v0.2.0/go.mod h1:jJQW87nd//T+AcadeUOzD3YWEtU1z0dOkkdatYtnQZA=
 github.com/kellegous/glue v0.40.1-0.20261212232900-bec93030d149 h1:pwCuXnAbNXXn22IRjpOxDdaD3bb37ec3U7Wofs+oYkg=
 github.com/kellegous/glue v0.40.1-0.20261212232900-bec93030d149/go.mod h1:H6mdqyY0I7pMMKOz9TSAixTJ1k2wKuGfui6qzhtptsk=
+github.com/kellegous/glue v0.40.1-0.20261214004056-37659b3302de h1:9kshmAWYhb+2Hk2Ej0pdPvA2uWWPkBI1YcIHzv6E47A=
+github.com/kellegous/glue v0.40.1-0.20261214004056-37659b3302de/go.mod h1:H6mdqyY0I7pMMKOz9TSAixTJ1k2wKuGfui6qzhtptsk=
 github.com/kellegous/poop v0.8.0 h1:Ipxk7nlTK/OAdsOnSMzjB9rW2RpfI4DOVyvjEe5JDBA=
 github.com/kellegous/poop v0.8.0/go.mod h1:MCuv2rf9Jlp7ks50DRzJh9eBSUsGkR6+LwdVL/8AA+A=
 github.com/kellegous/tdfiglet v0.3.0 h1:YixozKV9ZtmK4U46MPfveDAQ41P5gRXQAC5TpSgbZ8o=
