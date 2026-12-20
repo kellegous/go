@@ -63,10 +63,16 @@ github.com/kellegous/buildname v0.2.0 h1:vQO62l+qusi3YZOsRbaLrGY7cfV9DQCFOqf1Xqn
 github.com/kellegous/buildname v0.2.0/go.mod h1:jJQW87nd//T+AcadeUOzD3YWEtU1z0dOkkdatYtnQZA=
 github.com/kellegous/glue v0.41.0 h1:IIteuiSYitCBu8X0W/WgbDowL3iurpjqsb8ydPw+op8=
 github.com/kellegous/glue v0.41.0/go.mod h1:H6mdqyY0I7pMMKOz9TSAixTJ1k2wKuGfui6qzhtptsk=
+github.com/kellegous/glue v0.42.0 h1:ptAkAU16TTuBgPLjbkidfKw8DAsOcpf3NKzdcD29Vlo=
+github.com/kellegous/glue v0.42.0/go.mod h1:PqHVMHEQ/flbMpcpKXYcbP1Rjac7fKRlD3vPMpcRtpI=
 github.com/kellegous/poop v0.8.0 h1:Ipxk7nlTK/OAdsOnSMzjB9rW2RpfI4DOVyvjEe5JDBA=
 github.com/kellegous/poop v0.8.0/go.mod h1:MCuv2rf9Jlp7ks50DRzJh9eBSUsGkR6+LwdVL/8AA+A=
+github.com/kellegous/poop v0.10.0 h1:TGSoSfjlxGvp6y3AIssTvIRsFf11WbMn8FdXQje6Ep8=
+github.com/kellegous/poop v0.10.0/go.mod h1:MCuv2rf9Jlp7ks50DRzJh9eBSUsGkR6+LwdVL/8AA+A=
 github.com/kellegous/tdfiglet v0.3.0 h1:YixozKV9ZtmK4U46MPfveDAQ41P5gRXQAC5TpSgbZ8o=
 github.com/kellegous/tdfiglet v0.3.0/go.mod h1:u/KJB5NO+uD5ZizzrGKPFHhrD8cVhwBe0S+jnIAd/+A=
+github.com/kellegous/tdfiglet v0.4.0 h1:dhDxcqlOQsXL77Toj1i9arGxoXPQSKMG5KtPi16Nl/Q=
+github.com/kellegous/tdfiglet v0.4.0/go.mod h1:u/KJB5NO+uD5ZizzrGKPFHhrD8cVhwBe0S+jnIAd/+A=
 github.com/klauspost/compress v1.19.1 h1:VsB4HPswih7mmZ8WleSFQ75c/Ui1M4trX5oAsJnhSlk=
 github.com/klauspost/compress v1.19.1/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
 github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
@@ -77,6 +83,8 @@ github.com/kylelemons/godebug v1.1.0 h1:RPNrshWIDI6G2gRW9EHilWtl7Z6Sb1BR0xunSBf0
 github.com/kylelemons/godebug v1.1.0/go.mod h1:9/0rRGxNHcop5bhtWyNeEfOS8JIWk580+fNqagV/RAw=
 github.com/mattn/go-colorable v0.1.14 h1:9A9LHSqF/7dyVVX6g0U9cwm9pG3kP9gSzcuIPHPsaIE=
 github.com/mattn/go-colorable v0.1.14/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
+github.com/mattn/go-colorable v0.1.16 h1:+2YjeAe7xP1OQbZW1jERPWWCDLlNqFNCvjiqGiAt84A=
+github.com/mattn/go-colorable v0.1.16/go.mod h1:6LmQG8QLFO4G5z1gPvYEzlUgJ2wF+stgPZH1UqBm1s8=
 github.com/mattn/go-isatty v0.0.24 h1:tGZZoVgT/KiqK1c8ocVLeDS8BSWMRd47J3Lbz7vsReI=
 github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI3HqDio6A=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=

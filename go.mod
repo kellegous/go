@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	cloud.google.com/go/firestore v1.30.0
-	github.com/kellegous/glue v0.41.0
+	github.com/kellegous/glue v0.42.0
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/syndtr/goleveldb v1.0.0
@@ -34,9 +34,9 @@ require (
 	github.com/googleapis/enterprise-certificate-proxy v0.3.26 // indirect
 	github.com/googleapis/gax-go/v2 v2.27.1 // indirect
 	github.com/kellegous/buildname v0.2.0 // indirect
-	github.com/kellegous/poop v0.8.0 // indirect
-	github.com/kellegous/tdfiglet v0.3.0 // indirect
-	github.com/mattn/go-colorable v0.1.14 // indirect
+	github.com/kellegous/poop v0.10.0 // indirect
+	github.com/kellegous/tdfiglet v0.4.0 // indirect
+	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
 	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
