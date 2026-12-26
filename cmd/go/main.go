@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"log"
-	"net/http"
 	"strings"
 
 	"github.com/spf13/pflag"
@@ -17,14 +16,6 @@ import (
 	"github.com/kellegous/go/internal/ui"
 	"github.com/kellegous/go/internal/web"
 )
-
-func getAssets(ctx context.Context, devMode *devmode.Flag) (http.Handler, error) {
-	if !devMode.IsEnabled() {
-		return ui.Assets()
-	}
-
-	return devmode.AssetsFromVite(ctx, devMode)
-}
 
 func getBackend() (backend.Backend, error) {
 	switch viper.GetString("backend") {
