@@ -4,9 +4,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"log"
 	"net/http"
+	"os"
 	"strings"
 
 	"github.com/spf13/pflag"
@@ -57,7 +57,7 @@ func main() {
 
 	var d RoutesDump
 
-	f, err := ioutil.ReadFile(c.dumpFile)
+	f, err := os.ReadFile(c.dumpFile)
 
 	if err != nil {
 		log.Printf("error reading dump file : %s\n", c.dumpFile)
@@ -84,7 +84,7 @@ func main() {
 			log.Printf("error POSTing link : %s %s\n", v.Name, err.Error())
 		} else {
 			log.Printf("POSTed short link (%s) : %s\n", resp.Status, v.Name)
-			resp.Body.Close()
+			_ = resp.Body.Close()
 		}
 	}
 }

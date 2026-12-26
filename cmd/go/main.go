@@ -10,6 +10,7 @@ import (
 	"github.com/spf13/viper"
 
 	"github.com/kellegous/glue/devmode"
+	"github.com/kellegous/glue/fn"
 	"github.com/kellegous/go/internal/backend"
 	"github.com/kellegous/go/internal/backend/firestore"
 	"github.com/kellegous/go/internal/backend/leveldb"
@@ -58,7 +59,7 @@ func main() {
 	if err != nil {
 		log.Panic(err)
 	}
-	defer backend.Close()
+	defer fn.WithAbandon(backend.Close)
 
 	assets, err := devMode.GetAssets(
 		ctx,

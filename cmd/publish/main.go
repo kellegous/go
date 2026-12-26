@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"strings"
 
+	"github.com/kellegous/glue/fn"
 	"github.com/spf13/pflag"
 )
 
@@ -102,12 +103,14 @@ func run(
 	tags []string,
 	platforms []string,
 	buildArgs []string,
-) error {
+) (err error) {
 	builder, err := StartBuilder(ctx)
 	if err != nil {
 		return err
 	}
-	defer builder.Shutdown(context.Background())
+	defer fn.WithCare(func() error {
+		return builder.Shutdown(context.Background())
+	}, &err)
 
 	ctx, done := signal.NotifyContext(ctx, os.Interrupt)
 	defer done()
