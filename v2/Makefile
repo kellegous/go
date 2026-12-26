@@ -1,8 +1,6 @@
 PROTOC_GEN_GO_VERSION := v1.36.12
 PROTOC_GEN_CONNECT_GO_VERSION := v1.21.0
 PROTOC_VERSION := 36.2
-GOLANGCI_LINT_VERSION := v2.13.1
-GOIMPORTS_VERSION := v0.49.0
 
 SHA := $(shell go run github.com/kellegous/glue/build/info --format="{{.SHA}}")
 BUILD_NAME := $(shell go run github.com/kellegous/glue/build/info --format="{{.Name}}")
@@ -20,7 +18,7 @@ ASSETS := \
 	internal/ui/assets/edit/index.html \
 	internal/ui/assets/index.html
 
-.PHONY: all clean develop nuke publish test lint fmt
+.PHONY: all clean develop nuke publish test lint fmt validate
 
 .PRECIOUS: $(BE_PROTOS) $(FE_PROTOS)
 
@@ -35,14 +33,16 @@ clean:
 nuke: clean
 	rm -rf node_modules
 
-test:
-	go test ./internal/...
+test: $(BE_PROTOS) $(ASSETS)
+	go test ./...
 
-lint: bin/golangci-lint
-	bin/golangci-lint run
+fmt:
+	find . -type d -name node_modules -prune -o -type f -name '*.go' -exec go tool goimports -local $(GO_MOD) -w {} +
 
-fmt: bin/goimports
-	bin/goimports -local $(GO_MOD) -w .
+validate: test lint fmt
+
+lint: $(BE_PROTOS) $(ASSETS)
+	go tool golangci-lint run ./...
 
 bin/publish: cmd/publish/main.go
 	go build -o $@ ./cmd/publish
@@ -62,10 +62,10 @@ node_modules/.build: package.json
 	npm install
 	touch $@
 
-internal/ui/assets/edit/index.html: node_modules/.build $(shell find ui -type f)
+internal/ui/assets/edit/index.html: node_modules/.build $(FE_PROTOS) $(shell find ui -type f)
 	SHA="$(SHA)" BUILD_NAME="$(BUILD_NAME)" npm run build
 
-internal/ui/assets/index.html: node_modules/.build $(shell find ui -type f)
+internal/ui/assets/index.html: node_modules/.build $(FE_PROTOS) $(shell find ui -type f)
 	SHA="$(SHA)" BUILD_NAME="$(BUILD_NAME)" npm run build
 
 %.pb.go: %.proto bin/protoc-gen-go bin/protoc
@@ -99,9 +99,3 @@ bin/protoc-gen-go:
 
 bin/protoc-gen-connect-go:
 	GOBIN="$(CURDIR)/bin" go install connectrpc.com/connect/cmd/protoc-gen-connect-go@$(PROTOC_GEN_CONNECT_GO_VERSION)
-
-bin/golangci-lint: Makefile
-	GOBIN=$(abspath $(dir $@)) go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
-
-bin/goimports:
-	GOBIN="$(CURDIR)/bin" go install golang.org/x/tools/cmd/goimports@$(GOIMPORTS_VERSION)
