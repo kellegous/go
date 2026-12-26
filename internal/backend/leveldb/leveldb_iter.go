@@ -3,8 +3,9 @@ package leveldb
 import (
 	"bytes"
 
-	"github.com/kellegous/go/internal"
 	"github.com/syndtr/goleveldb/leveldb/iterator"
+
+	"github.com/kellegous/go/internal"
 )
 
 // RouteIterator allows iteration of the named routes in the store.

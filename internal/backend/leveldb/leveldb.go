@@ -14,6 +14,7 @@ import (
 	"github.com/syndtr/goleveldb/leveldb/util"
 
 	"github.com/kellegous/glue/fn"
+
 	"github.com/kellegous/go/internal"
 	"github.com/kellegous/go/internal/backend"
 )

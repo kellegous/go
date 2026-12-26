@@ -3,7 +3,6 @@ package leveldb
 import (
 	"context"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"testing"
@@ -127,6 +126,9 @@ func TestEmptyList(t *testing.T) {
 	defer cancel()
 
 	it, err := backend.List(ctx, "")
+	if err != nil {
+		t.Fatal(err)
+	}
 	defer it.Release()
 
 	if it.Valid() {
@@ -201,7 +203,7 @@ func mustBeIterOf(t *testing.T, iter internal.RouteIterator, names ...string) {
 }
 
 func TestList(t *testing.T) {
-	tmp, err := ioutil.TempDir("", "")
+	tmp, err := os.MkdirTemp("", "")
 	if err != nil {
 		t.Fatal(err)
 	}
