@@ -31,8 +31,9 @@ type env struct {
 	backend backend.Backend
 }
 
-func (e *env) destroy() {
-	os.RemoveAll(e.dir)
+func (e *env) destroy() error {
+	closeErr := e.backend.Close()
+	return errors.Join(closeErr, os.RemoveAll(e.dir))
 }
 
 func (e *env) get(path string) (*mockResponse, error) {
