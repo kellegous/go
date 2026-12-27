@@ -8,11 +8,10 @@ import (
 
 	"github.com/kellegous/glue/devmode"
 	"github.com/kellegous/glue/fn"
-	"github.com/kellegous/glue/logging"
+	"github.com/kellegous/glue/logging/slog"
 	"github.com/kellegous/poop"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
-	"go.uber.org/zap"
 
 	"github.com/kellegous/golinks/internal/ui"
 	"github.com/kellegous/golinks/internal/web"
@@ -77,8 +76,8 @@ func getAssets(ctx context.Context, devMode *devmode.Flag) (http.Handler, error)
 }
 
 func runMain(ctx context.Context, flags rootFlags) (err error) {
-	lg := logging.MustSetup()
-	defer fn.WithAbandon(lg.Sync)
+	lg, shutdown := slog.MustSetup(nil)
+	defer fn.WithAbandon(shutdown)
 
 	store, err := flags.Store.Open(ctx)
 	if err != nil {
@@ -100,7 +99,9 @@ func runMain(ctx context.Context, flags rootFlags) (err error) {
 			os.Stdout,
 			flags.Addr,
 		); err != nil {
-			lg.Fatal("failed to show dev mode banner", zap.Error(err))
+			lg.ErrorContext(ctx, "failed to show dev mode banner", "error", err)
+			fn.WithAbandon(shutdown)
+			os.Exit(1)
 		}
 	}()
 

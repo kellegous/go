@@ -6,8 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/kellegous/glue/logging"
-	"go.uber.org/zap"
+	"github.com/kellegous/glue/logging/slog"
 
 	"github.com/kellegous/golinks/internal"
 	"github.com/kellegous/golinks/internal/store"
@@ -27,21 +26,22 @@ func getDefaultHandler(
 			return
 		}
 
-		lg := logging.L(r.Context())
+		ctx := r.Context()
+		lg := slog.Get(ctx)
 
-		proto, err := s.Get(r.Context(), prefix)
+		proto, err := s.Get(ctx, prefix)
 		if errors.Is(err, store.ErrLinkNotfound) {
 			http.Redirect(w, r, fmt.Sprintf("/edit/%s", prefix), http.StatusTemporaryRedirect)
 			return
 		} else if err != nil {
-			lg.Panic("failed to get link", zap.String("prefix", prefix), zap.Error(err))
-			return
+			lg.ErrorContext(ctx, "failed to get link", "prefix", prefix, "error", err)
+			panic("failed to get link")
 		}
 
 		link, err := internal.ToLink(proto)
 		if err != nil {
-			lg.Panic("failed to convert proto to link", zap.String("prefix", prefix), zap.Error(err))
-			return
+			lg.ErrorContext(ctx, "failed to convert proto to link", "prefix", prefix, "error", err)
+			panic("failed to convert proto to link")
 		}
 
 		if eu := link.Expand(r.URL.Path); eu != nil {
