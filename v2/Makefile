@@ -2,8 +2,8 @@ PROTOC_GEN_GO_VERSION := v1.36.12
 PROTOC_GEN_CONNECT_GO_VERSION := v1.21.0
 PROTOC_VERSION := 36.2
 
-SHA := $(shell go run github.com/kellegous/glue/build/info --format="{{.SHA}}")
-BUILD_NAME := $(shell go run github.com/kellegous/glue/build/info --format="{{.Name}}")
+SHA := $(shell go tool build-info --format="{{.SHA}}")
+BUILD_NAME := $(shell go tool build-info --format="{{.Name}}")
 
 GO_MOD := $(shell go list -m)
 
@@ -37,12 +37,12 @@ test: $(BE_PROTOS) $(ASSETS)
 	go test ./...
 
 fmt:
-	find . -type d -name node_modules -prune -o -type f -name '*.go' -exec go tool goimports -local $(GO_MOD) -w {} +
+	find . -type d -name node_modules -prune -o -type f -name '*.go' -exec go tool -modfile=tools.mod goimports -local $(GO_MOD) -w {} +
 
 validate: test lint fmt
 
 lint: $(BE_PROTOS) $(ASSETS)
-	go tool golangci-lint run ./...
+	go tool -modfile=tools.mod golangci-lint run ./...
 
 bin/publish: cmd/publish/main.go
 	go build -o $@ ./cmd/publish
