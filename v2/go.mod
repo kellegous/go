@@ -73,4 +73,9 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
 )
 
-tool github.com/kellegous/glue/tools/build-info
+tool (
+	connectrpc.com/connect/cmd/protoc-gen-connect-go
+	github.com/kellegous/glue/tools/build-info
+	github.com/kellegous/glue/tools/download-protoc
+	google.golang.org/protobuf/cmd/protoc-gen-go
+)
