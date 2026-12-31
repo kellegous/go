@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	cloud.google.com/go/firestore v1.30.0
-	github.com/kellegous/glue v0.44.0
+	github.com/kellegous/glue v0.46.0
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/syndtr/goleveldb v1.0.0
