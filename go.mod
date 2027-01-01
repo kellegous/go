@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	cloud.google.com/go/firestore v1.30.0
-	github.com/kellegous/glue v0.46.0
+	github.com/kellegous/glue v0.48.0
 	github.com/spf13/pflag v1.1.0
 	github.com/spf13/viper v1.21.0
 	github.com/syndtr/goleveldb v1.0.0
@@ -133,7 +133,7 @@ require (
 	github.com/julz/importas v0.2.0 // indirect
 	github.com/karamaru-alpha/copyloopvar v1.2.2 // indirect
 	github.com/kellegous/buildname v0.2.0 // indirect
-	github.com/kellegous/poop v0.11.0 // indirect
+	github.com/kellegous/poop v0.12.0 // indirect
 	github.com/kellegous/tdfiglet v0.5.0 // indirect
 	github.com/kisielk/errcheck v1.30.0 // indirect
 	github.com/kkHAIKE/contextcheck v1.1.6 // indirect

@@ -289,10 +289,10 @@ github.com/karamaru-alpha/copyloopvar v1.2.2 h1:yfNQvP9YaGQR7VaWLYcfZUlRP2eo2vhE
 github.com/karamaru-alpha/copyloopvar v1.2.2/go.mod h1:oY4rGZqZ879JkJMtX3RRkcXRkmUvH0x35ykgaKgsgJY=
 github.com/kellegous/buildname v0.2.0 h1:vQO62l+qusi3YZOsRbaLrGY7cfV9DQCFOqf1XqnlnyM=
 github.com/kellegous/buildname v0.2.0/go.mod h1:jJQW87nd//T+AcadeUOzD3YWEtU1z0dOkkdatYtnQZA=
-github.com/kellegous/glue v0.46.0 h1:6NSQOA+pofyde2ygVDoCuxpwDk8TxnyqkOo+5DjpFmY=
-github.com/kellegous/glue v0.46.0/go.mod h1:SiRk0JBnSAaFiewLwPiSGf7HgyXBOZgirDF0YF38O8M=
-github.com/kellegous/poop v0.11.0 h1:9H8l55l5yW9nbgoWxwCa5i886Cc7bZr2qIAvB4cUmtU=
-github.com/kellegous/poop v0.11.0/go.mod h1:MCuv2rf9Jlp7ks50DRzJh9eBSUsGkR6+LwdVL/8AA+A=
+github.com/kellegous/glue v0.48.0 h1:fbvx2So9rbgAZMKxMpdXZDuvVbic/nNasT9RpVnDg8Q=
+github.com/kellegous/glue v0.48.0/go.mod h1:hFI7cTPrlXuviJURnSETz9shcwJHrDwiWtJe5CfVfhc=
+github.com/kellegous/poop v0.12.0 h1:gn/t22kiDMiN0jwrbNU10Z43aAMFiqFztCBJPeEVy9s=
+github.com/kellegous/poop v0.12.0/go.mod h1:MCuv2rf9Jlp7ks50DRzJh9eBSUsGkR6+LwdVL/8AA+A=
 github.com/kellegous/tdfiglet v0.5.0 h1:P7RRQrs5HRG8GlMe9C7haEhn0M5U0bEqpIOhNNEiUkI=
 github.com/kellegous/tdfiglet v0.5.0/go.mod h1:W2kk1XitF9rm427Y+9YCDwVBHZExb53nAIqmEpWi75E=
 github.com/kisielk/errcheck v1.30.0 h1:ZIxNDAfAd4larXHTceoZP/dYPAB90dHg1OYhA2sVh5k=
