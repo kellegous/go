@@ -37,7 +37,7 @@ type msgRoutes struct {
 }
 
 // Encode the given data to JSON and send it to the client.
-func writeJSON(w http.ResponseWriter, data interface{}, status int) {
+func writeJSON(w http.ResponseWriter, data any, status int) {
 	w.Header().Set("Content-Type", "application/json;charset=utf-8")
 	w.WriteHeader(status)
 	if err := json.NewEncoder(w).Encode(data); err != nil {

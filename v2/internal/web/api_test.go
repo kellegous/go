@@ -38,11 +38,11 @@ func (e *env) get(path string) (*mockResponse, error) {
 	return e.call("GET", path, nil)
 }
 
-func (e *env) post(path string, body interface{}) (*mockResponse, error) {
+func (e *env) post(path string, body any) (*mockResponse, error) {
 	return e.callWithJSON("POST", path, body)
 }
 
-func (e *env) callWithJSON(method, path string, body interface{}) (*mockResponse, error) {
+func (e *env) callWithJSON(method, path string, body any) (*mockResponse, error) {
 	var r io.Reader
 
 	if body != nil {

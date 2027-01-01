@@ -2,6 +2,7 @@ package leveldb
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -31,7 +32,7 @@ func TestGetPut(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 
-	if _, err := backend.Get(ctx, "not_found"); err != internal.ErrRouteNotFound {
+	if _, err := backend.Get(ctx, "not_found"); !errors.Is(err, internal.ErrRouteNotFound) {
 		t.Fatalf("expected ErrRouteNotFound, got \"%v\"", err)
 	}
 
@@ -77,7 +78,7 @@ func TestNextID(t *testing.T) {
 	defer cancel()
 
 	var e uint64 = 1
-	for i := 0; i < 501; i++ {
+	for range 501 {
 		r, err := backend.NextID(ctx)
 		if err != nil {
 			t.Fatal(err)
