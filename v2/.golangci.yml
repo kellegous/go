@@ -18,7 +18,3 @@ linters:
       enable:
         - nilness
         - unusedwrite
-
-  exclusions:
-    paths:
-      - ^node_modules/

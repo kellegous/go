@@ -40,7 +40,7 @@ fmt:
 validate: test lint fmt
 
 lint: $(BE_PROTOS) $(ASSETS)
-	go tool -modfile=tools.mod golangci-lint run ./...
+	go tool -modfile=tools.mod golangci-lint run ./cmd/... ./internal/...
 
 bin/publish: cmd/publish/main.go
 	go build -o $@ ./cmd/publish

@@ -40,7 +40,7 @@ fmt:
 validate: test lint fmt
 
 lint: $(ASSETS)
-	go tool golangci-lint run ./...
+	go tool golangci-lint run ./cmd/... ./internal/...
 
 bin/publish: cmd/publish/main.go
 	go build -o $@ ./cmd/publish
